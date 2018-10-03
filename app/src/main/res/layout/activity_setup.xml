@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:layout_centerHorizontal="true"
+    android:layout_centerVertical="true"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    tools:context="com.ramirezeurotowersintl.alejohn.ratingapp.SetupActivity">
+
+    <ScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/scrollView2" >
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentTop="true"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:id="@+id/setupLayout"
+            >
+
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="4.5"
+                >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="Branch :"
+                    android:layout_weight=".8"
+                    android:textSize="15dp"
+                    android:id="@+id/lblbranch" />
+
+                <Spinner
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/spnBranch"
+                    android:focusable="true"
+                    android:textSize="15dp"
+                    android:layout_weight="1"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="Designation : "
+                    android:layout_weight="1"
+                    android:paddingLeft="30dp"
+                    android:textSize="15dp"
+                    android:visibility="invisible"
+                    android:id="@+id/lblArea" />
+
+                <Spinner
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.5"
+    android:visibility="invisible"
+                    android:id="@+id/spnDesignation" />
+
+
+
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="4.5"
+                >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="Admin User Name :"
+                    android:layout_weight=".8"
+                    android:textSize="15dp"
+                    android:id="@+id/lblHMHSusername" />
+
+                <EditText
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtHMHSusername"
+                    android:textSize="15dp"
+                    android:singleLine="true"
+
+                    android:imeOptions="flagNoExtractUi"
+                    android:layout_weight="1"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="Admin Password : "
+                    android:layout_weight="1.2"
+                    android:paddingLeft="30dp"
+                    android:textSize="15dp"
+                    android:id="@+id/lblHMHSpassword" />
+                <EditText
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtHMHSpassword"
+                    android:textSize="15dp"
+                    android:singleLine="true"
+
+                    android:imeOptions="flagNoExtractUi"
+                    android:inputType="textPassword"
+                    android:layout_weight="1.5"/>
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="4.5"
+                >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="Override User Name :"
+                    android:layout_weight=".8"
+                    android:textSize="15dp"
+                    android:id="@+id/lblOverrideusername" />
+
+                <EditText
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtOverrideusername"
+                    android:textSize="15dp"
+                    android:singleLine="true"
+
+                    android:imeOptions="flagNoExtractUi"
+                    android:layout_weight="1"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="Override Password : "
+                    android:layout_weight="1.2"
+                    android:paddingLeft="30dp"
+                    android:textSize="15dp"
+
+                    android:id="@+id/lblOverridepassword" />
+                <EditText
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtOverridepassword"
+                    android:singleLine="true"
+
+                    android:textSize="15dp"
+                    android:imeOptions="flagNoExtractUi"
+                    android:inputType="textPassword"
+                    android:layout_weight="1.5"/>
+            </LinearLayout>
+
+
+
+            <!-- 1st Shift -->
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="4.5"
+                >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="1st Shift :"
+                    android:textSize="15dp"
+                    android:layout_weight=".8"
+                    android:id="@+id/lblshift1"
+
+
+                    />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtshift1from"
+                    android:text="00:00"
+                    android:textAlignment="center"
+                    android:textSize="15dp"
+                    android:layout_weight=".6"
+                    android:onClick="showTimePickerDialog"
+                    />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="-"
+
+                    android:textSize="15dp"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtshift1to"
+                    android:text="00:00"
+                    android:textSize="15dp"
+                    android:textAlignment="center"
+                    android:layout_weight=".6"
+                    android:onClick="showTimePickerDialog"
+                    />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="Personnel :"
+                    android:textSize="15dp"
+                    android:layout_weight="1"
+                    android:id="@+id/lblPersonnel1" />
+
+                <EditText
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtPersonnel1"
+                    android:singleLine="true"
+
+                    android:textSize="15dp"
+                    android:imeOptions="flagNoExtractUi"
+                    android:layout_weight="1.5"/>
+            </LinearLayout>
+
+
+    <!-- 2nd Shift -->
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="4.5"
+                >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="2nd Shift :"
+                    android:textSize="15dp"
+                    android:layout_weight=".8"
+                    android:id="@+id/lblshift2" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtshift2from"
+                    android:text="00:00"
+                    android:textAlignment="center"
+                    android:textSize="15dp"
+                    android:layout_weight=".6"
+                    android:onClick="showTimePickerDialog"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="-"
+
+                    android:textSize="15dp"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtshift2to"
+                    android:text="00:00"
+                    android:textSize="15dp"
+                    android:textAlignment="center"
+                    android:layout_weight=".6"
+                    android:onClick="showTimePickerDialog"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="Personnel :"
+                    android:textSize="15dp"
+                    android:layout_weight="1"
+                    android:id="@+id/lblPersonnel2" />
+
+                <EditText
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtPersonnel2"
+                    android:textSize="15dp"
+                    android:singleLine="true"
+
+                    android:imeOptions="flagNoExtractUi"
+                    android:layout_weight="1.5"/>
+            </LinearLayout>
+
+
+
+            <!-- 3rd Shift -->
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="4.5"
+                >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="3rd Shift :"
+                    android:textSize="15dp"
+                    android:layout_weight=".8"
+                    android:id="@+id/lblshift3" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtshift3from"
+                    android:text="00:00"
+                    android:textAlignment="center"
+                    android:textSize="15dp"
+                    android:layout_weight=".6"
+                    android:onClick="showTimePickerDialog"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="-"
+
+                    android:textSize="15dp"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtshift3to"
+                    android:text="00:00"
+                    android:textSize="15dp"
+                    android:textAlignment="center"
+                    android:layout_weight=".6"
+                    android:onClick="showTimePickerDialog"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="Personnel :"
+                    android:textSize="15dp"
+                    android:layout_weight="1"
+                    android:id="@+id/lblPersonnel3" />
+
+                <EditText
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtPersonnel3"
+                    android:textSize="15dp"
+                    android:singleLine="true"
+
+                    android:imeOptions="flagNoExtractUi"
+                    android:layout_weight="1.5"/>
+            </LinearLayout>
+
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="4"
+            >
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:text="SMS Recipients (Separated by Comma) :"
+                android:textSize="15dp"
+                android:layout_weight="1.4"
+                android:id="@+id/lblSMSRecipients" />
+
+            <EditText
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:id="@+id/txtSMSRecipients"
+                android:textSize="15dp"
+                android:imeOptions="flagNoExtractUi"
+                android:layout_weight="1.8"
+                android:hint="639091234567,639097654321" />
+
+
+            <Switch
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Sound : "
+                android:textSize="15dp"
+                android:layout_weight=".8"
+                android:id="@+id/swtSound"
+           />
+
+        </LinearLayout>
+
+
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="4"
+                >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?android:attr/textAppearanceLarge"
+                    android:text="Email Recipients (Separated by Comma) :"
+                    android:textSize="15dp"
+                    android:layout_weight="1.4"
+
+                    android:id="@+id/lblEmailRecipients"
+                    android:visibility="invisible" />
+
+                <EditText
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtEmailRecipients"
+                    android:textSize="15dp"
+                    android:imeOptions="flagNoExtractUi"
+                    android:layout_weight="2.6"
+                    android:visibility="invisible" />
+
+
+
+            </LinearLayout>
+
+        <!-- 3rd Shift -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="4"
+            >
+            <Button
+                android:layout_marginTop="20dp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="EXPORT LOGS"
+                android:textSize="15dp"
+                android:onClick="export"
+                android:id="@+id/btnExport"
+                android:layout_weight="1"
+                />
+            <View
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                />
+            <Button
+                android:layout_marginTop="20dp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="UPDATE"
+                android:textSize="15dp"
+                android:onClick="UpdateConfig"
+                android:id="@+id/btnUpdate"
+                android:layout_weight="1"
+                />
+
+
+        </LinearLayout>
+
+
+
+
+        </LinearLayout>
+    </ScrollView>
+
+</RelativeLayout>

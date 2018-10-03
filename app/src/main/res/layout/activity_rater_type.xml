@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingLeft="10dp"
+    android:paddingRight="10dp"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    tools:context="com.ramirezeurotowersintl.alejohn.ratingapp.RaterType"
+    android:background="@drawable/rating_back">
+
+
+<!--    <ScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/scrollView" >-->
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/linearLayout"
+            android:layout_centerHorizontal="true"
+            android:paddingTop="150dp"
+            android:gravity="center">
+
+
+
+
+
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:text="Rate as"
+                android:textSize="60sp"
+                android:textColor="@color/EuroTowersDarkBlue"
+                android:textAlignment="center"
+                android:paddingTop="4dp"
+                android:id = "@+id/lblSetup"
+
+                android:fontFamily="sans-serif-medium"     />
+            <!--    android:onClick="loadSetup"-->
+
+
+            <!--     <TextView
+                  android:layout_width="fill_parent"
+                  android:layout_height="wrap_content"
+                  android:text="It'll take less than 5 seconds"
+                  android:textSize="40sp"
+                  android:textColor="@color/white"
+                  android:fontFamily="sans-serif-condensed"
+                  style = "@style/shadoweffect"
+                  android:textAlignment="center"/>-->
+
+              <LinearLayout
+                  android:orientation="horizontal"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_centerHorizontal="true"
+                  android:layout_centerVertical="true"
+                  android:gravity="center"
+                  android:paddingTop="50dp"
+                  >
+
+  <!--     style="@style/Widget.AppCompat.Button.Colored" -->
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/btnBuyer"
+                    android:drawableTop="@drawable/buyer"
+                    android:text="BUYER"
+                    android:gravity="center"
+                    android:textAllCaps="false"
+                    android:paddingRight="50dp"
+                    android:paddingLeft="50dp"
+                    android:fontFamily="sans-serif"
+                    android:onClick="buyerRaterType"
+                    android:tag="buyer"
+                />
+
+                  <Button
+                      android:id="@+id/btnSeller"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginLeft="40dp"
+                      android:drawableTop="@drawable/seller"
+                      android:fontFamily="sans-serif"
+                      android:onClick="sellerRaterType"
+                      android:paddingLeft="50dp"
+                      android:paddingRight="50dp"
+                      android:tag="seller"
+                      android:text="SELLER"
+                      android:textAllCaps="false" />
+
+      <!--android:src="@drawable/very_poor"-->
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+android:paddingTop="35dp"
+                android:text="Any information or data gathered from this mobile application shall be treated with utmost confidentiality. Any dissemination of the information contained herein without the Company’s written consent shall be a breach on the use of this mobile application and any subsequent access shall be denied, with reservation to any other remedy or action that the Company may take for such violation. The Company takes no responsibility for, and will not be liable for, the mobile application being temporarily unavailable due to technical issues beyond our control."
+                android:textAlignment="textStart"
+                android:textColor="@color/white"
+                android:textSize="10sp" 
+               />
+
+
+        </LinearLayout>
+
+
+  <!--  </ScrollView>-->
+
+
+</RelativeLayout>
