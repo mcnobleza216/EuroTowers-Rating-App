@@ -82,10 +82,15 @@ public class EmployeeList extends AppCompatActivity {
 
     private void getImages(){
         String office = "Cubao";
+        String dept = "AMD";
         Log.d(TAG, "initImageBitmaps: preparing bitmaps.");
 //VRC
 
         if (office.equalsIgnoreCase("Cubao")){
+
+
+            if (dept.equalsIgnoreCase("AMD")){
+
 
             mImageUrls.add(R.drawable.arvin_salvador);
             mNames.add("Arvin");
@@ -142,23 +147,128 @@ public class EmployeeList extends AppCompatActivity {
             mImageUrls.add(R.drawable.rich_lingad);
             mNames.add("Rich");
             mRateeID.add("00000016");
+            }
+            else if (dept.equalsIgnoreCase("Sales")){ // Sales Cubao
+
+                mImageUrls.add(R.drawable.adelina_pabico);
+                mNames.add("Adelina Pabico");
+                mRateeID.add("00000033");
+
+                mImageUrls.add(R.drawable.jean_roxanne_lozada);
+                mNames.add("Jean Roxanne Lozada");
+                mRateeID.add("00000025");
+
+                mImageUrls.add(R.drawable.kristel_pullan);
+                mNames.add("Kristel Pullan");
+                mRateeID.add("00000021");
+
+                mImageUrls.add(R.drawable.grace_deleon);
+                mNames.add("Grace De Leon");
+                mRateeID.add("00000027");
+            }
+
+        }else if (office.equalsIgnoreCase("Davao")){
 
 
-        }else {
+            if (dept.equalsIgnoreCase("AMD")) {
 
-            mImageUrls.add(R.drawable.henrich_vanzuela);
-            mNames.add("Henrich");
-            mRateeID.add("00000009");
+                mImageUrls.add(R.drawable.henrich_vanzuela);
+                mNames.add("Henrich");
+                mRateeID.add("00000009");
 
 
-            mImageUrls.add(R.drawable.joy_fe_kinatagnan);
-            mNames.add("Joy Fe");
-            mRateeID.add("00000005");
+                mImageUrls.add(R.drawable.joy_fe_kinatagnan);
+                mNames.add("Joy Fe");
+                mRateeID.add("00000005");
 
-            mImageUrls.add(R.drawable.noemi_san_pedro);
-            mNames.add("Noemi");
-            mRateeID.add("00000014");
+                mImageUrls.add(R.drawable.noemi_san_pedro);
+                mNames.add("Noemi");
+                mRateeID.add("00000014");
 
+
+
+            } else  if (dept.equalsIgnoreCase("Sales")) { //Davao Sales
+
+
+                mImageUrls.add(R.drawable.charmainemae_pantorilla);
+                mNames.add("Charmaine Mae Pantorilla");
+                mRateeID.add("00000030");
+
+                mImageUrls.add(R.drawable.evelyn_javier);
+                mNames.add("Evelyn Javier");
+                mRateeID.add("00000029");
+
+                mImageUrls.add(R.drawable.hiezl_garcia);
+                mNames.add("Hiezl Garcia");
+                mRateeID.add("00000026");
+
+                mImageUrls.add(R.drawable.janine_brato);
+                mNames.add("Janine Brato");
+                mRateeID.add("00000034");
+
+
+                mImageUrls.add(R.drawable.karen_claire_angkos);
+                mNames.add("Karen Claire Angkos");
+                mRateeID.add("00000024");
+
+                mImageUrls.add(R.drawable.kharen_mae_contayoso);
+                mNames.add("Kharen Mae Contayoso");
+                mRateeID.add("00000023");
+
+
+
+                mImageUrls.add(R.drawable.marydianne_mejos);
+                mNames.add("Mary Dianne Mejos");
+                mRateeID.add("00000020");
+
+                mImageUrls.add(R.drawable.shiely_depamallo);
+                mNames.add("Shiely Depamallo");
+                mRateeID.add("00000018");
+
+                mImageUrls.add(R.drawable.vea_alegrado);
+                mNames.add("Vea Alegrado");
+                mRateeID.add("00000017");
+
+                mImageUrls.add(R.drawable.grace_deleon);
+                mNames.add("Grace De Leon");
+                mRateeID.add("00000027");
+            }
+
+        } else if (office.equalsIgnoreCase("Fairview")){
+
+            if (dept.equalsIgnoreCase("Sales")) { //Davao Sales
+
+
+                mImageUrls.add(R.drawable.anamer_calma);
+                mNames.add("Anamer Calma");
+                mRateeID.add("00000032");
+
+                mImageUrls.add(R.drawable.ann_kristine_bayangos);
+                mNames.add("Ann Kristine Bayangos");
+                mRateeID.add("00000031");
+
+
+                mImageUrls.add(R.drawable.glicel_dagohoy);
+                mNames.add("Glicel Dagohoy");
+                mRateeID.add("00000028");
+
+
+
+                mImageUrls.add(R.drawable.kriscyra_maglalang);
+                mNames.add("Kris Cyra Maglalang");
+                mRateeID.add("00000022");
+
+
+                mImageUrls.add(R.drawable.sarah_pantoja);
+                mNames.add("Sarah Pantoja");
+                mRateeID.add("00000019");
+
+                mImageUrls.add(R.drawable.grace_deleon);
+                mNames.add("Grace De Leon");
+                mRateeID.add("00000027");
+
+
+            }
 
 
         }

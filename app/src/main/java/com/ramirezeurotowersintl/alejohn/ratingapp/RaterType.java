@@ -40,7 +40,7 @@ public class RaterType extends AppCompatActivity {
     }
     @Override
     public void onBackPressed() {
-
+return;
     }
 
 

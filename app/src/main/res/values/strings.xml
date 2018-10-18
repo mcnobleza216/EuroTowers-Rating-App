@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">Customer Rating </string>
     <!--<string name="web_url">http://ratingtest.eurotowersintl.com/webservices/</string>-->
-   <string name="web_url">http://10.100.100.10:81/webservices/</string>
-  <!--  <string name="web_url">http://rating.eurotowersintl.com/webservices/</string>-->
+ <!--  <string name="web_url">http://10.100.100.10:81/webservices/</string>-->
+    <string name="web_url">http://rating.eurotowersintl.com/webservices/</string>
 
     <string-array name="branch">
         <item>S01</item>
@@ -45,5 +45,9 @@
     <string name="dummy_button">Dummy Button</string>
     <string name="dummy_content">DUMMY\nCONTENT</string>
 
+
+    <string name="Cubao">1</string>
+    <string name="Davao">2 Button</string>
+    <string name="Fairview">3</string>
 
 </resources>
