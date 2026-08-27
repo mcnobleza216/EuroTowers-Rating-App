@@ -4,6 +4,7 @@
     android:layout_width="wrap_content"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
     android:paddingBottom="@dimen/activity_vertical_margin"
     android:paddingLeft="10dp"
     android:paddingRight="10dp"
@@ -34,11 +35,12 @@
             android:gravity="left">
 
 
-            <android.support.v7.widget.CardView
+            <androidx.cardview.widget.CardView
                 android:layout_width="130dp"
                 android:layout_height="130dp"
                 app:cardCornerRadius="4dp"
-                app:cardElevation="1dp"
+                card_view:cardElevation="0dp"
+                app:cardBackgroundColor="@android:color/transparent"
                 app:cardMaxElevation="2dp">
 
 
@@ -68,11 +70,14 @@
                         android:layout_marginTop="3dp"
                         android:gravity="center"
                         android:text="Canada"
+                        android:textAllCaps="true"
+                        android:fontFamily="@font/roboto_medium"
+                        android:textSize="18dp"
                         android:textColor="#000" />
                 </RelativeLayout>
 
 
-            </android.support.v7.widget.CardView>
+            </androidx.cardview.widget.CardView>
 
 
 
@@ -80,14 +85,15 @@
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:text="Please tell us how can we serve you better"
-                android:textSize="30sp"
+                android:textSize="22sp"
                 android:textColor="@color/EuroTowersDarkBlue"
                 android:textAlignment="center"
+                android:textAllCaps="true"
                 android:paddingTop="10dp"
                 android:paddingRight="50dp"
                 android:id = "@+id/lblSetup"
 
-                android:fontFamily="sans-serif-medium" />
+                android:fontFamily="@font/roboto_medium" />
             <!--    android:onClick="loadSetup"-->
 
         </LinearLayout>
@@ -101,14 +107,14 @@
                   style = "@style/shadoweffect"
                   android:textAlignment="center"/>-->
 
-        <android.support.v7.widget.RecyclerView
+        <androidx.recyclerview.widget.RecyclerView
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
 
             android:id="@+id/recyclerViewSecondQuestion"
             android:orientation="horizontal">
 
-        </android.support.v7.widget.RecyclerView>
+        </androidx.recyclerview.widget.RecyclerView>
         <ScrollView android:layout_height="130dp"
             android:layout_width="match_parent"
             android:layout_marginTop="20dp">
@@ -130,7 +136,14 @@
             android:layout_height="wrap_content"
             android:onClick="submitRating"
             android:text="SUBMIT"
-            android:textSize="24sp" />
+            android:textSize="24sp"
+            android:textColor="@color/white"
+            android:background="@drawable/button_background"
+            android:elevation="8dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:stateListAnimator="@null" />
+
 
 
     </LinearLayout>

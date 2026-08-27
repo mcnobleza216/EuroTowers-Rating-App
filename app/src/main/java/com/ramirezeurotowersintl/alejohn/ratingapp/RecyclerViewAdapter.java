@@ -3,25 +3,24 @@ package com.ramirezeurotowersintl.alejohn.ratingapp;
 /**
  * Created by alejohn.ramirez on 6/16/2018.
  */
+
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.Resources;
-import android.os.Bundle;
-import android.support.v7.widget.RecyclerView;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
-//import com.bumptech.glide.Glide;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
 
 import de.hdodenhof.circleimageview.CircleImageView;
-
-import static android.support.v4.content.ContextCompat.startActivity;
 
 /**
  * Created by User on 2/12/2018.
@@ -33,34 +32,54 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
     //vars
     private ArrayList<String> mNames = new ArrayList<>();
-    private ArrayList<Integer> mImageUrls = new ArrayList<>();
+  //  private ArrayList<String> mImageSrc = new ArrayList<>();
+  private ArrayList<String> mImageSrc = new ArrayList<>();
     private ArrayList<String> mRateeID = new ArrayList<>();
+
     private Context mContext;
 
-    public RecyclerViewAdapter(Context context, ArrayList<String> names, ArrayList<Integer> imageUrls,ArrayList<String> rateeid) {
+   public RecyclerViewAdapter(Context context, ArrayList<String> names, ArrayList<String> ImageSrc, ArrayList<String> rateeid) {
+
         mNames = names;
-        mImageUrls = imageUrls;
+        mImageSrc = ImageSrc;
         mContext = context;
         mRateeID = rateeid;
     }
 
+    @NonNull
     @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.layout_listitem, parent, false);
         return new ViewHolder(view);
     }
 
+ /*   public Bitmap getImage(String base64img) {
+
+      *//*  byte[] decodedString = Base64.decode(base64img, Base64.DEFAULT);
+
+        return BitmapFactory.decodeByteArray(decodedString, 0,decodedString.length);*//*
+    }*/
+
     @Override
-    public void onBindViewHolder(ViewHolder holder, final int position) {
+    public void onBindViewHolder(ViewHolder holder, @SuppressLint("RecyclerView") final int position) {
         Log.d(TAG, "onBindViewHolder: called.");
+    //    Bitmap decodedBitmap = mImageSrc.get(position);
 
+        Glide.with(mContext)
+                .asBitmap()
+                .load(mImageSrc.get(position))
+                .into(holder.image);
 
-      // Glide.with(mContext)
-           //    .asBitmap()
-            //  .load(mImageUrls.get(position))
-            //   .into(holder.image);
+        //holder.image.setImageBitmap(BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.length));
 
-       holder.image.setImageResource(mImageUrls.get(position));
+      /*  Glide.with(mContext)
+                .asBitmap()
+                .load(BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.length))
+                .into(holder.image);*/
+
+     /*   Picasso.get().load(imageUri).into(holder.image);*/
+
+      //  holder.image.setImageResource(mImageSrc.get(position));
 
         holder.rateeid = mRateeID.get(position);
 
@@ -69,33 +88,28 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
      holder.image.setOnClickListener(new View.OnClickListener() {
           @Override
             public void onClick(View view) {
-              Log.d(TAG, "onClick: clicked on an image: " + mNames.get(position));
 
-             // Toast.makeText(mContext, mNames.get(position), Toast.LENGTH_SHORT).show();
-             Intent intent = new Intent(mContext, MainActivity.class);
-    /*           Bundle bundle = new Bundle();
-              bundle.putCharSequence("ratee_id", mRateeID.get(position));
-              bundle.putCharSequence("ratee_name", mNames.get(position));
-              bundle.putInt("ratee_image", mImageUrls.get(position));
-              intent.putExtras(bundle);
-*/
+                  Log.d(TAG, "onClick: clicked on an image: " + mNames.get(position));
+                  // Toast.makeText(mContext, mNames.get(position), Toast.LENGTH_SHORT).show();
+                  Intent intent = new Intent(mContext, MainActivity.class);
 
-
-              WebServices webServices = new WebServices();
-
-              webServices.setDefaults("rateeid" , mRateeID.get(position), mContext );
-              webServices.setDefaults("ratee_name" , mNames.get(position), mContext );
-              webServices.setDefaults("ratee_image" , mImageUrls.get(position) + "", mContext );
+                  WebServices webServices = new WebServices();
+                  webServices.setDefaults("rateeid" , mRateeID.get(position), mContext );
+                  webServices.setDefaults("ratee_name" , mNames.get(position), mContext );
+                  webServices.setDefaults("ratee_image" , mImageSrc.get(position) + "", mContext );
 
 
               mContext.startActivity(intent);
+
+
+
             }
         });
     }
 
     @Override
     public int getItemCount() {
-        return mImageUrls.size();
+        return mImageSrc.size();
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder{

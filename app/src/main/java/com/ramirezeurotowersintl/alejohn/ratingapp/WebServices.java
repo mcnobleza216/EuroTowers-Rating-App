@@ -1,56 +1,23 @@
 package com.ramirezeurotowersintl.alejohn.ratingapp;
 
 
-
-import android.app.Activity;
 import android.app.ProgressDialog;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
-import android.os.Build;
 import android.preference.PreferenceManager;
 import android.util.Log;
-import android.view.View;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
-
-import com.android.volley.Request;
-import com.android.volley.VolleyLog;
-import com.android.volley.error.AuthFailureError;
-import com.android.volley.error.NetworkError;
-import com.android.volley.error.NoConnectionError;
-import com.android.volley.error.ParseError;
-import com.android.volley.error.ServerError;
-import com.android.volley.error.TimeoutError;
-import com.android.volley.error.VolleyError;
-import com.android.volley.request.JsonObjectRequest;
-import com.android.volley.request.StringRequest;
-import  com.android.volley.toolbox.*;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
-import com.android.volley.request.SimpleMultiPartRequest;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.io.BufferedInputStream;
-import java.io.BufferedReader;
-import java.io.DataOutputStream;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.UnsupportedEncodingException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.net.URLEncoder;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.TimerTask;
 
 /**
  * Created by alejohn.ramirez on 3/10/2016.
@@ -129,7 +96,7 @@ public class WebServices {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         SharedPreferences.Editor editor = prefs.edit();
         editor.putString(key, value);
-        editor.commit();
+        editor.apply();
     }
 
 
@@ -138,9 +105,11 @@ public class WebServices {
 
         RequestQueue queue = Volley.newRequestQueue(context);
 
-        final ProgressDialog progress = new ProgressDialog(context);
-        if (loadingMsg.equalsIgnoreCase("")==false) {
-            progress.setMessage(loadingMsg);
+        final ProgressDialog  progress = new ProgressDialog(context );
+        //final ProgressDialog  progress;
+
+        if (!loadingMsg.equalsIgnoreCase("")) {
+          //progress.setDismissMessage(loadingMsg);
             progress.setProgressStyle(ProgressDialog.STYLE_SPINNER);
             progress.setIndeterminate(true);
             progress.setCancelable(false);
@@ -153,7 +122,7 @@ public class WebServices {
                     public void onResponse(String response) {
                         // response
                         Log.d("Response1", response);
-                        if (loadingMsg.equalsIgnoreCase("")==false) {
+                        if (!loadingMsg.equalsIgnoreCase("")) {
                             if (progress.isShowing()) {
                                 progress.dismiss();
                             }

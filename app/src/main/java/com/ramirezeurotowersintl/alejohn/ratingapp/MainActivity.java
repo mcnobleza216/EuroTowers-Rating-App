@@ -1,67 +1,40 @@
 package com.ramirezeurotowersintl.alejohn.ratingapp;
 
 
-import java.net.URL;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.error.VolleyError;
-import com.android.volley.request.StringRequest;
-import com.android.volley.toolbox.Volley;
-import com.plivo.helper.api.client.*;
-import com.plivo.helper.api.response.message.MessageResponse;
-import com.plivo.helper.exception.PlivoException;
-
-import android.app.Activity;
-import android.app.AlarmManager;
 import android.app.AlertDialog;
-import android.app.PendingIntent;
 import android.app.ProgressDialog;
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.res.Resources;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.media.MediaPlayer;
-import android.os.AsyncTask;
-import android.os.Handler;
-import android.support.v7.app.AppCompatActivity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Build;
 import android.os.Bundle;
-import android.telephony.SmsManager;
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.os.Handler;
+import android.util.Base64;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.view.WindowManager;
-import android.widget.ArrayAdapter;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import com.facebook.stetho.Stetho;
+import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AppCompatActivity;
 
-import java.text.DateFormat;
-import java.text.ParseException;
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import com.squareup.picasso.Picasso;
+
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.GregorianCalendar;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Timer;
 import java.util.TimerTask;
-import java.util.concurrent.TimeUnit;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -76,18 +49,22 @@ public class MainActivity extends AppCompatActivity {
     public static final int SENT = 0;
     public static final int DELIVERED = 1;
     private final SimpleDateFormat _sdfWatchTime = new SimpleDateFormat("HH:mm");
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
-
-
-this.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        this.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION);
+
         setContentView(R.layout.activity_main);
+
 
         Intent intent= getIntent();
         Bundle bundle = intent.getExtras();
         CircleImageView ratee_image = (CircleImageView) findViewById(R.id.selected_image_view);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
         TextView txtratee_name = (TextView) findViewById(R.id.ratee_name);
         webservices_host_url = getString(R.string.web_url);
          webServices = new WebServices();
@@ -97,8 +74,11 @@ this.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowMana
 
 
 
-            txtratee_name.setText(ratee_name);
-            ratee_image.setImageResource( Integer.parseInt(ratee_image_path));
+
+        Picasso.get().load(ratee_image_path).into(ratee_image);
+
+        txtratee_name.setText(ratee_name);
+          // ratee_image.setImageResource(getImage(ratee_image_path));
 
 
         timer = new Timer();
@@ -128,6 +108,14 @@ return true;
         getCurrentShift();
       //  send();*/
 
+    }
+
+    public Bitmap getImage(String base64img) {
+
+        byte[] decodedString = Base64.decode(base64img, Base64.DEFAULT);
+        Bitmap decodedByte = BitmapFactory.decodeByteArray(decodedString, 0,decodedString.length);
+
+        return decodedByte;
     }
 
     @Override
@@ -162,8 +150,8 @@ return true;
 
     public void submitRate(View view){
 
-        webServices.setDefaults("rate" , view.getTag().toString(),this);
-        if (view.getTag().toString().equalsIgnoreCase("1")==false){
+        WebServices.setDefaults("rate" , view.getTag().toString(),this);
+        if (!view.getTag().toString().equalsIgnoreCase("1")){
 
             Intent intent = new Intent(this, SecondQuestionList.class);
 
@@ -192,9 +180,13 @@ return true;
 
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
     @Override
     public void onStart() {
+
         super.onStart();
+
+
     /*    _broadcastReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context ctx, Intent intent) {
@@ -252,103 +244,104 @@ Log.e("timetime", "greater");
 
         final HashMap< String, String > params = new HashMap < > ();
 
-        params.put("Rate", webServices.getDefaults("rate", this));
-        params.put("RaterType", webServices.getDefaults("rater_type", this));
-        params.put("FeedBackID", "");
+        params.put("rateeid", rateeid);
+        params.put("ratee", webServices.getDefaults("rate", this));
         params.put("FeedBackMsg", "");
-        params.put("RateeID", rateeid);
+        //params.put("RaterType", webServices.getDefaults("rater_type", this));
+        params.put("FeedBackID", "");
+
+        String rate = webServices.getDefaults("rate", this);
+        String ratertype = webServices.getDefaults("rater_type", this);
+
         final Context cntxt = this;
         RequestQueue queue = Volley.newRequestQueue(this);
         final String loadingMsg="Submiting...";
         final ProgressDialog progress = new ProgressDialog(this);
-        if (loadingMsg.equalsIgnoreCase("")==false) {
-            progress.setMessage(loadingMsg);
-            progress.setProgressStyle(ProgressDialog.STYLE_SPINNER);
-            progress.setIndeterminate(true);
-            progress.setCancelable(false);
+        progress.setMessage(loadingMsg);
+        //progress.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        progress.setIndeterminate(true);
+        progress.setCancelable(false);
+        Log.d("PARAMETERS", params.toString());
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        progress.show();
 
-            progress.show();
-        }
-        StringRequest postRequest = new StringRequest(Request.Method.GET, webservices_host_url + "save_rate",
-                new Response.Listener<String>() {
-                    @Override
-                    public void onResponse(String response) {
+        StringRequest postRequest = new StringRequest(Request.Method.GET, "http://rating.eurotowersintl.com/WebServices/save_rate?rate=" + rate  +  "&" + "RateeID=" + rateeid + "&" + "FeedBackMsg=" + "&" + "RaterType=" + ratertype,
+          /*  StringRequest postRequest = new StringRequest(Request.Method.GET, webservices_host_url + "save_rate",*/
+                    response -> {
                         // response
                         Log.d("Response1", response);
-                        if (loadingMsg.equalsIgnoreCase("")==false) {
-                            if (progress.isShowing()) {
-                                progress.dismiss();
+                        if (progress.isShowing()) {
+                            progress.dismiss();
 
-                                if (response.equals("1")) {
-                                    // Toast.makeText(this,rating, Toast.LENGTH_LONG).show();
-                                    LayoutInflater factory = LayoutInflater.from(cntxt);
-                                    final View deleteDialogView = factory.inflate(
-                                            R.layout.thank_you, null);
-                                    final AlertDialog.Builder builder = new AlertDialog.Builder(cntxt);
-                                    builder.setView(deleteDialogView);
-                                    //   AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                                    // builder.setMessage("Thank You");
-                                    //  builder.setView(R.layout.thank_you);
-                                    final AlertDialog alert = builder.create();
-                                    alert.show();
+                            if (response.equals("1")) {
+                                // Toast.makeText(this,rating, Toast.LENGTH_LONG).show();
+                                LayoutInflater factory = LayoutInflater.from(cntxt);
+                                final View deleteDialogView = factory.inflate(
+                                        R.layout.thank_you, null);
+                                final AlertDialog.Builder builder = new AlertDialog.Builder(cntxt);
+                                builder.setView(deleteDialogView);
+                                //   AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                                // builder.setMessage("Thank You");
+                                //  builder.setView(R.layout.thank_you);
+                                final AlertDialog alert = builder.create();
+                                alert.show();
 
-                                    // Hide after some seconds
-                                    final Handler handler = new Handler();
-                                    final Runnable runnable = new Runnable() {
-                                        @Override
-                                        public void run() {
-                                            if (alert.isShowing()) {
-                                                alert.dismiss();
-                                                Intent intent = new Intent(cntxt, RaterType.class);
-                                                finishAffinity();
-                                                cntxt.startActivity(intent);
+                                // Hide after some seconds
+                                final Handler handler = new Handler();
+                                final Runnable runnable = new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        if (alert.isShowing()) {
+                                            alert.dismiss();
+                                            Intent intent = new Intent(cntxt, RaterType.class);
+                                            finishAffinity();
+                                            cntxt.startActivity(intent);
 
-                                            }
                                         }
-                                    };
+                                    }
+                                };
 
-                                    alert.setOnDismissListener(new DialogInterface.OnDismissListener() {
-                                        @Override
-                                        public void onDismiss(DialogInterface dialog) {
-                                            handler.removeCallbacks(runnable);
-                                        }
-                                    });
+                                alert.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                                    @Override
+                                    public void onDismiss(DialogInterface dialog) {
+                                        handler.removeCallbacks(runnable);
+                                    }
+                                });
 
-                                    handler.postDelayed(runnable, 1400);
-                                }else{
+                                handler.postDelayed(runnable, 1400);
+                            }else{
+                                Log.d("err1",  "ERROR");
+                                androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(cntxt);
 
-                                    android.support.v7.app.AlertDialog.Builder builder = new android.support.v7.app.AlertDialog.Builder(cntxt);
+                                builder.setTitle("Unable to save your rating, Please try again");
 
-                                    builder.setTitle("Unable to save your rating, Please try again");
+                                builder.setNegativeButton("Try Again", new DialogInterface.OnClickListener() {
+                                    public void onClick(DialogInterface dialog, int id) {
+                                        // User cancelled the dialog
+                                        dialog.dismiss();
+                                    }
+                                });
 
-                                    builder.setNegativeButton("Try Again", new DialogInterface.OnClickListener() {
-                                        public void onClick(DialogInterface dialog, int id) {
-                                            // User cancelled the dialog
-                                            dialog.dismiss();
-                                        }
-                                    });
+                                androidx.appcompat.app.AlertDialog dialog = builder.create();
+                                dialog.show();
 
-                                    android.support.v7.app.AlertDialog dialog = builder.create();
-                                    dialog.show();
-
-
-                                }
 
                             }
+
                         }
                         //callback.onSuccess(response);
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
+                    },
+                    error -> {
                         // error
                         //   reQresponse[0]= error.toString();
                         Log.d("err1",  error.toString());
+                        Log.d("PARAMETERS", params.toString());
+                        error.printStackTrace();
+
                         if (progress.isShowing()) {
                             progress.dismiss();
                         }
-                        android.support.v7.app.AlertDialog.Builder builder = new android.support.v7.app.AlertDialog.Builder(cntxt);
+                        androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(cntxt);
 
                         builder.setTitle("Unable to save your rating, Please try again");
 
@@ -359,27 +352,78 @@ Log.e("timetime", "greater");
                             }
                         });
 
-                        android.support.v7.app.AlertDialog dialog = builder.create();
+                        androidx.appcompat.app.AlertDialog dialog = builder.create();
                         dialog.show();
                     }
+            )
+
+            {
+                @Override
+                protected Map<String, String> getParams() {
+                     Log.d("PARAMETERS", params.toString());
+
+                    return params;
                 }
-        ) {
-            @Override
-            protected Map<String, String> getParams() {
-                // Log.d("res", params.toString());
+            };
+
+          /*   postRequest.setRetryPolicy(new DefaultRetryPolicy(1000000000,
+                 3, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
+            postRequest.setRetryPolicy(new DefaultRetryPolicy(0, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
+           Log.d("tiemout",   postRequest.getRetryPolicy().getCurrentTimeout() + "");*/
+
+            queue.add(postRequest);
 
 
-                return params;
-            }
-        };
-        //   postRequest.setRetryPolicy(new DefaultRetryPolicy(1000000000,
-        //        3, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
-        // postRequest.setRetryPolicy(new DefaultRetryPolicy(0, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
-        //  Log.d("tiemout",   postRequest.getRetryPolicy().getCurrentTimeout() + "");
-        queue.add(postRequest);
     }
 
 
+    public void hideSystemUI(Window window) { //pass getWindow();
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+
+            window.getInsetsController().hide(WindowInsets.Type.systemBars());
+
+        } else {
+
+            View decorView = window.getDecorView();
+
+            int uiVisibility = decorView.getSystemUiVisibility();
+
+            uiVisibility |= View.SYSTEM_UI_FLAG_LOW_PROFILE;
+            uiVisibility |= View.SYSTEM_UI_FLAG_FULLSCREEN;
+            uiVisibility |= View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                uiVisibility |= View.SYSTEM_UI_FLAG_IMMERSIVE;
+                uiVisibility |= View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+            }
+
+            decorView.setSystemUiVisibility(uiVisibility);
+        }
+    }
+
+
+    public void showSystemUI(Window window) { //pass getWindow();
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+
+            window.getInsetsController().show(WindowInsets.Type.systemBars());
+
+        } else {
+            View decorView = window.getDecorView();
+
+            int uiVisibility = decorView.getSystemUiVisibility();
+
+            uiVisibility &= ~View.SYSTEM_UI_FLAG_LOW_PROFILE;
+            uiVisibility &= ~View.SYSTEM_UI_FLAG_FULLSCREEN;
+            uiVisibility &= ~View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                uiVisibility &= ~View.SYSTEM_UI_FLAG_IMMERSIVE;
+                uiVisibility &= ~View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+            }
+
+            decorView.setSystemUiVisibility(uiVisibility);
+        }
+    }
 
 
 

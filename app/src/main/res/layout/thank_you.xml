@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:layout_width="wrap_content"
+    android:layout_width="fill_parent"
     android:layout_height="wrap_content"
     android:layout_gravity="center_horizontal"
     android:layout_centerHorizontal="true"
     android:layout_centerVertical="true"
-    android:background="@drawable/background">
+    android:background="#005F8B">
 
     <TextView
         android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:layout_height="fill_parent"
         android:text="Thank You"
         android:textSize="50sp"
-
+        android:textColor="@color/white"
+        android:background="#005F8B"
         android:textAlignment="center"
         android:id="@+id/txtThankYou"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/roboto_medium"
+        android:textAllCaps="true"
 
         />
 </LinearLayout>

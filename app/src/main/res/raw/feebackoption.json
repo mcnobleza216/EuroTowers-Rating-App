@@ -1,0 +1,42 @@
+[
+      {
+        "FeedBackID": 1,
+        "int_dept_id": 1,
+        "FeedBack": "Service Speed",
+        "bt_isactive": 1,
+        "FeedBackIcon": "time",
+        "Subtitle": "(Timeliness, Length of Service/Meeting)"
+      },
+      {
+        "FeedBackID": 2,
+        "int_dept_id": 1,
+        "FeedBack": "Service Representative",
+        "bt_isactive": 1,
+        "FeedBackIcon": "employee",
+        "Subtitle": "(Courtesy, Knowledge, Professionalism)"
+      },
+      {
+        "FeedBackID": 3,
+        "int_dept_id": 1,
+        "FeedBack": "Process/Procedure",
+        "bt_isactive": 1,
+        "FeedBackIcon": "process",
+        "Subtitle": "(Simplicity or Complexity)"
+      },
+      {
+        "FeedBackID": 4,
+        "int_dept_id": 1,
+        "FeedBack": "Decision/Feedback Received",
+        "bt_isactive": 1,
+        "FeedBackIcon": "decision",
+        "Subtitle": "(Approval, Disapproval)"
+      },
+      {
+        "FeedBackID": 5,
+        "int_dept_id": 1,
+        "FeedBack": "Company Facility",
+        "bt_isactive": 1,
+        "FeedBackIcon": "clean",
+        "Subtitle": "(Cleanliness, Comfort)"
+      }
+]

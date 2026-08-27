@@ -33,14 +33,14 @@
             <TextView
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:text="Rate as"
+                android:text="RATE AS"
                 android:textSize="60sp"
                 android:textColor="@color/EuroTowersDarkBlue"
                 android:textAlignment="center"
                 android:paddingTop="4dp"
                 android:id = "@+id/lblSetup"
 
-                android:fontFamily="sans-serif-medium"     />
+                android:fontFamily="@font/roboto_medium"     />
             <!--    android:onClick="loadSetup"-->
 
 
@@ -54,47 +54,53 @@
                   style = "@style/shadoweffect"
                   android:textAlignment="center"/>-->
 
-              <LinearLayout
-                  android:orientation="horizontal"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_centerHorizontal="true"
-                  android:layout_centerVertical="true"
-                  android:gravity="center"
-                  android:paddingTop="50dp"
-                  >
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingTop="70dp">
 
-  <!--     style="@style/Widget.AppCompat.Button.Colored" -->
+                <!--     style="@style/Widget.AppCompat.Button.Colored" -->
                 <Button
+                    android:id="@+id/btnBuyer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:id="@+id/btnBuyer"
-                    android:drawableTop="@drawable/buyer"
-                    android:text="BUYER"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:drawableTop="@drawable/property"
+                    android:fontFamily="@font/roboto_medium"
                     android:gravity="center"
-                    android:textAllCaps="false"
-                    android:paddingRight="50dp"
-                    android:paddingLeft="50dp"
-                    android:fontFamily="sans-serif"
                     android:onClick="buyerRaterType"
+                    android:paddingLeft="50dp"
+                    android:paddingRight="50dp"
+                    android:textColor="@color/white"
                     android:tag="buyer"
-                />
+                    android:text="BUYER"
+                    android:textAllCaps="false"
+                    android:textSize="18dp" />
 
-                  <Button
-                      android:id="@+id/btnSeller"
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      android:layout_marginLeft="40dp"
-                      android:drawableTop="@drawable/seller"
-                      android:fontFamily="sans-serif"
-                      android:onClick="sellerRaterType"
-                      android:paddingLeft="50dp"
-                      android:paddingRight="50dp"
-                      android:tag="seller"
-                      android:text="SELLER"
-                      android:textAllCaps="false" />
+                <Button
+                    android:id="@+id/btnSeller"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="40dp"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:drawableTop="@drawable/busin"
+                    android:fontFamily="@font/roboto_medium"
+                    android:onClick="sellerRaterType"
+                    android:paddingLeft="50dp"
+                    android:paddingRight="50dp"
+                    android:tag="seller"
+                    android:text="SELLER"
 
-      <!--android:src="@drawable/very_poor"-->
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+
+                    android:textSize="18dp" />
+
+                <!--android:src="@drawable/very_poor"-->
 
             </LinearLayout>
 

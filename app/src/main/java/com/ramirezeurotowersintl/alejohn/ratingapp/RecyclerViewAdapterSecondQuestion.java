@@ -4,10 +4,8 @@ package com.ramirezeurotowersintl.alejohn.ratingapp;
  * Created by alejohn.ramirez on 6/16/2018.
  */
 
+import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
-import android.support.v7.widget.RecyclerView;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,11 +15,11 @@ import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
-
-import de.hdodenhof.circleimageview.CircleImageView;
 
 //import com.bumptech.glide.Glide;
 
@@ -36,15 +34,17 @@ private String feedBacks = "";
     //vars
     private ArrayList<String> mFeedbacks = new ArrayList<>();
     private ArrayList<String> mImageUrls = new ArrayList<>();
+
+    private ArrayList<Integer> imgInts = new ArrayList<>();
     private ArrayList<String> mFeedbackID = new ArrayList<>();
     private ArrayList<String> mSubtitle = new ArrayList<>();
     private Context mContext;
 
     public RecyclerViewAdapterSecondQuestion(Context context, ArrayList<String> feedbacks,
-                                             ArrayList<String> imageUrls, ArrayList<String> feedbackid,
+                                             ArrayList<String> ImageUrls, ArrayList<String> feedbackid,
                                              ArrayList<String> subtitle) {
         mFeedbacks = feedbacks;
-        mImageUrls = imageUrls;
+        mImageUrls = ImageUrls;
         mContext = context;
         mFeedbackID = feedbackid;
         mSubtitle = subtitle;
@@ -56,17 +56,23 @@ private String feedBacks = "";
         return new ViewHolder(view);
     }
 
+    public int getImage(String imageName) {
+
+        Integer drawableResourceId =   mContext.getResources().getIdentifier(imageName, "drawable", mContext.getPackageName());
+
+        return drawableResourceId;
+    }
     @Override
-    public void onBindViewHolder(ViewHolder holder, final int position) {
+    public void onBindViewHolder(ViewHolder holder, @SuppressLint("RecyclerView") final int position) {
       //  Log.d(TAG, "onBindViewHolder: called.");
 
 
         Glide.with(mContext)
                 .asBitmap()
-                .load(mImageUrls.get(position))
+                .load(getImage(mImageUrls.get(position)))
                 .into(holder.image);
 
-      // holder.image.setImageResource(mImageUrls.get(position));
+        //holder.image.setImageResource(mImageUrls.get(position));
         holder.subtitle.setText(mSubtitle.get(position));
         holder.feedbackid = mFeedbackID.get(position);
 

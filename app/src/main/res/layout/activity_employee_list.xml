@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<android.support.constraint.ConstraintLayout
+<androidx.constraintlayout.widget.ConstraintLayout
 xmlns:android="http://schemas.android.com/apk/res/android"
 xmlns:app="http://schemas.android.com/apk/res-auto"
 xmlns:tools="http://schemas.android.com/tools"
@@ -22,7 +22,9 @@ tools:context="com.ramirezeurotowersintl.alejohn.ratingapp.EmployeeList"
         android:layout_height="wrap_content"
         android:id="@+id/linearLayout"
         android:layout_centerHorizontal="true"
-        android:gravity="center">
+        android:gravity="center"
+        android:background="?android:attr/selectableItemBackground"
+        tools:ignore="MissingConstraints">
         <TextView
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
@@ -34,25 +36,24 @@ tools:context="com.ramirezeurotowersintl.alejohn.ratingapp.EmployeeList"
     <TextView
         android:layout_width="fill_parent"
         android:layout_height="wrap_content"
-        android:text="Please choose who assisted you."
-        android:textSize="60sp"
+        android:text="PLEASE CHOOSE WHO ASSISTED YOU."
+        android:textSize="40sp"
         android:textColor="@color/EuroTowersDarkBlue"
         android:textAlignment="center"
         android:paddingTop="100dp"
         android:id = "@+id/lblSetup"
 
-        android:fontFamily="sans-serif-medium"     />
+        android:fontFamily="@font/roboto_medium"     />
        <!-- style = "@style/shadoweffect"-->
 
-<android.support.v7.widget.RecyclerView
+<androidx.recyclerview.widget.RecyclerView
     android:layout_width="wrap_content"
     android:layout_height="match_parent"
-
+    android:background="@null"
     android:id="@+id/recyclerView"
     android:orientation="horizontal">
-
-</android.support.v7.widget.RecyclerView>
+</androidx.recyclerview.widget.RecyclerView>
 
     </LinearLayout>
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
